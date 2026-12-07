@@ -2,23 +2,72 @@
 # 用法：在 Quantumult X「分流 → 引用」里添加本文件的链接，策略偏好保持默认，不要强制。
 # 每条规则自带策略：proxy = 走代理，direct = 直连，reject = 拦截。
 # 维护方式：打不开 / 很慢的网站或 App 告诉 Claude，由 Claude 修改本文件。
+# 参考：blackmatrix7/ios_rule_script（OpenAI、Claude、Gemini、Copilot、Shopify、PayPal、Facebook、Lan）
+#       curtinp118/QuantumultX（AI.list，2026-10）、limbopro/Profiles4limbo
+
+# ========== 局域网：直连 ==========
+# 家里的路由器、迷你主机等内网设备不经过代理
+host-suffix, local, direct
+ip-cidr, 10.0.0.0/8, direct
+ip-cidr, 100.64.0.0/10, direct
+ip-cidr, 127.0.0.0/8, direct
+ip-cidr, 169.254.0.0/16, direct
+ip-cidr, 172.16.0.0/12, direct
+ip-cidr, 192.168.0.0/16, direct
+ip-cidr, 224.0.0.0/4, direct
 
 # ========== 国外 AI 服务：一律走代理 ==========
+# AI 网站共用的登录 / 人机验证 / 统计服务——漏了会出现「能打开但登录卡住」
+host-suffix, auth0.com, proxy
+host-suffix, arkoselabs.com, proxy
+host-suffix, statsigapi.net, proxy
+host, api.statsig.com, proxy
+host-suffix, featuregates.org, proxy
+host, challenges.cloudflare.com, proxy
+host-suffix, intercom.io, proxy
+host-suffix, intercomcdn.com, proxy
+# OpenAI / ChatGPT（含语音通话 livekit）
 host-suffix, openai.com, proxy
 host-suffix, chatgpt.com, proxy
 host-suffix, oaistatic.com, proxy
 host-suffix, oaiusercontent.com, proxy
+host-suffix, ai.com, proxy
+host-suffix, livekit.cloud, proxy
+host-suffix, openaiapi-site.azureedge.net, proxy
+# Claude
 host-suffix, anthropic.com, proxy
 host-suffix, claude.ai, proxy
 host-suffix, claude.com, proxy
 host-suffix, claudeusercontent.com, proxy
+# Google Gemini / AI Studio / NotebookLM
 host-suffix, gemini.google.com, proxy
 host-suffix, aistudio.google.com, proxy
+host-suffix, notebooklm.google.com, proxy
+host-suffix, notebooklm.google, proxy
 host-suffix, generativelanguage.googleapis.com, proxy
+host-suffix, proactivebackend-pa.googleapis.com, proxy
+host-suffix, deepmind.google, proxy
+# Microsoft Copilot（微软其他服务在国内通常直连，所以 Copilot 要单独写）
+host, copilot.microsoft.com, proxy
+host-suffix, copilotstudio.microsoft.com, proxy
+host, sydney.bing.com, proxy
+host-suffix, edgeservices.bing.com, proxy
+# 其他 AI
 host-suffix, perplexity.ai, proxy
+host-suffix, perplexity.com, proxy
+host-suffix, pplx.ai, proxy
 host-suffix, x.ai, proxy
 host-suffix, grok.com, proxy
 host-suffix, poe.com, proxy
+host-suffix, poecdn.net, proxy
+host-suffix, meta.ai, proxy
+host-suffix, mistral.ai, proxy
+host-suffix, openrouter.ai, proxy
+host-suffix, huggingface.co, proxy
+host-suffix, midjourney.com, proxy
+host-suffix, suno.com, proxy
+host-suffix, elevenlabs.io, proxy
+# 编程 AI
 host-suffix, githubcopilot.com, proxy
 host-suffix, cursor.com, proxy
 host-suffix, cursor.sh, proxy
@@ -32,12 +81,15 @@ host-suffix, myshopify.com, proxy
 host-suffix, shopifycdn.com, proxy
 host-suffix, shopifycloud.com, proxy
 host-suffix, shopifysvc.com, proxy
+host-suffix, shopifystatus.com, proxy
 host-suffix, shopify.dev, proxy
 host-suffix, shop.app, proxy
-# PayPal
+# PayPal（含 Braintree）
 host-suffix, paypal.com, proxy
 host-suffix, paypalobjects.com, proxy
 host-suffix, paypal.me, proxy
+host-suffix, braintreegateway.com, proxy
+host-suffix, braintreepayments.com, proxy
 # Stripe
 host-suffix, stripe.com, proxy
 host-suffix, stripe.network, proxy
