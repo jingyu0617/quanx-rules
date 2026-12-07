@@ -1,0 +1,86 @@
+# NAME: quanx-rules（王景御自用）
+# 用法：在 Quantumult X「分流 → 引用」里添加本文件的链接，策略偏好保持默认，不要强制。
+# 每条规则自带策略：proxy = 走代理，direct = 直连，reject = 拦截。
+# 维护方式：打不开 / 很慢的网站或 App 告诉 Claude，由 Claude 修改本文件。
+
+# ========== 国外 AI 服务：一律走代理 ==========
+host-suffix, openai.com, proxy
+host-suffix, chatgpt.com, proxy
+host-suffix, oaistatic.com, proxy
+host-suffix, oaiusercontent.com, proxy
+host-suffix, anthropic.com, proxy
+host-suffix, claude.ai, proxy
+host-suffix, claude.com, proxy
+host-suffix, claudeusercontent.com, proxy
+host-suffix, gemini.google.com, proxy
+host-suffix, aistudio.google.com, proxy
+host-suffix, generativelanguage.googleapis.com, proxy
+host-suffix, perplexity.ai, proxy
+host-suffix, x.ai, proxy
+host-suffix, grok.com, proxy
+host-suffix, poe.com, proxy
+host-suffix, githubcopilot.com, proxy
+host-suffix, cursor.com, proxy
+host-suffix, cursor.sh, proxy
+
+# ========== 跨境电商后台：固定走代理 ==========
+# 自己的店
+host-suffix, vseeboxeast.com, proxy
+# Shopify
+host-suffix, shopify.com, proxy
+host-suffix, myshopify.com, proxy
+host-suffix, shopifycdn.com, proxy
+host-suffix, shopifycloud.com, proxy
+host-suffix, shopifysvc.com, proxy
+host-suffix, shopify.dev, proxy
+host-suffix, shop.app, proxy
+# PayPal
+host-suffix, paypal.com, proxy
+host-suffix, paypalobjects.com, proxy
+host-suffix, paypal.me, proxy
+# Stripe
+host-suffix, stripe.com, proxy
+host-suffix, stripe.network, proxy
+host-suffix, stripecdn.com, proxy
+# 广告后台：Google Ads / Microsoft Ads（Facebook 广告后台见下方 Facebook 段）
+host-suffix, google.com, proxy
+host-suffix, googleadservices.com, proxy
+host-suffix, ads.microsoft.com, proxy
+
+# ========== Facebook / Messenger / Instagram（含 App 直连 IP） ==========
+host-suffix, facebook.com, proxy
+host-suffix, facebook.net, proxy
+host-suffix, fbcdn.net, proxy
+host-suffix, fbsbx.com, proxy
+host-suffix, fb.com, proxy
+host-suffix, fb.me, proxy
+host-suffix, messenger.com, proxy
+host-suffix, instagram.com, proxy
+host-suffix, cdninstagram.com, proxy
+host-keyword, facebook, proxy
+host-keyword, fbcdn, proxy
+# Meta 自有 IP 段（AS32934）
+ip-cidr, 31.13.24.0/21, proxy
+ip-cidr, 31.13.64.0/18, proxy
+ip-cidr, 45.64.40.0/22, proxy
+ip-cidr, 57.144.0.0/14, proxy
+ip-cidr, 66.220.144.0/20, proxy
+ip-cidr, 69.63.176.0/20, proxy
+ip-cidr, 69.171.224.0/19, proxy
+ip-cidr, 74.119.76.0/22, proxy
+ip-cidr, 102.132.96.0/20, proxy
+ip-cidr, 103.4.96.0/22, proxy
+ip-cidr, 129.134.0.0/16, proxy
+ip-cidr, 157.240.0.0/16, proxy
+ip-cidr, 163.70.128.0/17, proxy
+ip-cidr, 173.252.64.0/18, proxy
+ip-cidr, 179.60.192.0/22, proxy
+ip-cidr, 185.60.216.0/22, proxy
+ip-cidr, 185.89.216.0/22, proxy
+ip-cidr, 204.15.20.0/22, proxy
+
+# ========== 直连（国内站点被误判走代理时加在这里） ==========
+# 暂无
+
+# ========== 拦截（广告 / 追踪） ==========
+# 暂无。注意：不要拦截 connect.facebook.net、googletagmanager.com 这类域名，否则自己店铺的像素和广告后台会出问题。
