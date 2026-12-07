@@ -33,7 +33,6 @@ host-suffix, oaistatic.com, proxy
 host-suffix, oaiusercontent.com, proxy
 host-suffix, ai.com, proxy
 host-suffix, livekit.cloud, proxy
-host-suffix, openaiapi-site.azureedge.net, proxy
 # Claude
 host-suffix, anthropic.com, proxy
 host-suffix, claude.ai, proxy
@@ -47,11 +46,7 @@ host-suffix, notebooklm.google, proxy
 host-suffix, generativelanguage.googleapis.com, proxy
 host-suffix, proactivebackend-pa.googleapis.com, proxy
 host-suffix, deepmind.google, proxy
-# Microsoft Copilot（微软其他服务在国内通常直连，所以 Copilot 要单独写）
-host, copilot.microsoft.com, proxy
-host-suffix, copilotstudio.microsoft.com, proxy
-host, sydney.bing.com, proxy
-host-suffix, edgeservices.bing.com, proxy
+# Microsoft Copilot 已包含在下方「微软」段
 # 其他 AI
 host-suffix, perplexity.ai, proxy
 host-suffix, perplexity.com, proxy
@@ -94,10 +89,63 @@ host-suffix, braintreepayments.com, proxy
 host-suffix, stripe.com, proxy
 host-suffix, stripe.network, proxy
 host-suffix, stripecdn.com, proxy
-# 广告后台：Google Ads / Microsoft Ads（Facebook 广告后台见下方 Facebook 段）
+# 广告后台：Google Ads（Microsoft Ads 见下方「微软」段，Facebook 广告后台见 Facebook 段）
 host-suffix, google.com, proxy
 host-suffix, googleadservices.com, proxy
-host-suffix, ads.microsoft.com, proxy
+
+# ========== 微软：全部走代理 ==========
+# 只收微软的国际域名；.cn 结尾的世纪互联版和 Akamai 等公共 CDN 不收
+# 账号登录
+host-suffix, microsoft.com, proxy
+host-suffix, microsoftonline.com, proxy
+host-suffix, microsoftonline-p.com, proxy
+host-suffix, msauth.net, proxy
+host-suffix, msftauth.net, proxy
+host-suffix, msauthimages.net, proxy
+host-suffix, msftauthimages.net, proxy
+host-suffix, live.com, proxy
+host-suffix, live.net, proxy
+host-suffix, hotmail.com, proxy
+# Outlook / Office 365 / OneDrive / Teams / Skype
+host-suffix, outlook.com, proxy
+host-suffix, office.com, proxy
+host-suffix, office.net, proxy
+host-suffix, office365.com, proxy
+host-suffix, microsoft365.com, proxy
+host-suffix, cloud.microsoft, proxy
+host-suffix, sharepoint.com, proxy
+host-suffix, onedrive.com, proxy
+host-suffix, 1drv.com, proxy
+host-suffix, 1drv.ms, proxy
+host-suffix, onenote.com, proxy
+host-suffix, skype.com, proxy
+# Bing / MSN / Copilot / Edge
+host-suffix, bing.com, proxy
+host-suffix, bing.net, proxy
+host-suffix, bingapis.com, proxy
+host-suffix, msn.com, proxy
+host-suffix, msedge.net, proxy
+# Azure / 微软 CDN / 短链接
+host-suffix, azure.com, proxy
+host-suffix, azure.net, proxy
+host-suffix, azureedge.net, proxy
+host-suffix, azurefd.net, proxy
+host-suffix, windows.net, proxy
+host-suffix, msecnd.net, proxy
+host-suffix, aka.ms, proxy
+# Windows / Xbox / 开发工具
+host-suffix, windows.com, proxy
+host-suffix, windowsupdate.com, proxy
+host-suffix, xbox.com, proxy
+host-suffix, xboxlive.com, proxy
+host-suffix, visualstudio.com, proxy
+# 微软旗下：GitHub（本规则列表也从这里更新）、LinkedIn
+host-suffix, github.com, proxy
+host-suffix, githubusercontent.com, proxy
+host-suffix, githubassets.com, proxy
+host-suffix, github.io, proxy
+host-suffix, linkedin.com, proxy
+host-suffix, licdn.com, proxy
 
 # ========== Facebook / Messenger / Instagram（含 App 直连 IP） ==========
 host-suffix, facebook.com, proxy

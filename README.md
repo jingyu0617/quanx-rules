@@ -16,7 +16,8 @@ https://raw.githubusercontent.com/jingyu0617/quanx-rules/main/rules.list
 |---|---|
 | 局域网（路由器、内网设备） | 直连 |
 | 国外 AI 服务（ChatGPT、Claude、Gemini、Copilot、Perplexity、Grok 等），以及它们共用的登录 / 验证服务 | 代理 |
-| 跨境电商后台（vseeboxeast.com、Shopify、PayPal、Stripe、Google / Microsoft 广告后台） | 代理 |
+| 微软全家（账号、Outlook、Office 365、OneDrive、Teams、Bing、Azure、Xbox），以及 GitHub、LinkedIn | 代理 |
+| 跨境电商后台（vseeboxeast.com、Shopify、PayPal、Stripe、Google 广告后台） | 代理 |
 | Facebook / Messenger / Instagram，含 Meta 的 IP 段 | 代理 |
 | 被误判的国内站点 | 直连（暂无） |
 | 广告 / 追踪 | 拦截（暂无） |
