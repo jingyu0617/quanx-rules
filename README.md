@@ -1,34 +1,54 @@
 # quanx-rules
 
-Quantumult X 自用分流规则，由 Claude 维护。
+Quantumult X 自用分流规则和策略组，由 Claude 维护。
+
+## 文件
+
+| 文件 | 作用 |
+|---|---|
+| `policy.conf` | 策略组（带图标），整段替换配置文件里的 `[policy]` |
+| `rules.list` | 分流规则，作为远程分流引用 |
+| `icons/` | 自己画的图标（电商、收款） |
 
 ## 怎么用
 
-在 Quantumult X 里：右下角风车 →「分流」→「引用」→ 右上角 ＋，粘贴下面的链接，标签填 `我的规则`，策略偏好保持默认（不要强制，每条规则自己写了走代理还是直连）。加好后把它拖到引用列表最上面。
+**顺序很重要：先贴策略组，再加规则。** 规则里写的是策略组的名字，配置里没有这些组的话规则会失效。
+
+1. 把 `policy.conf` 的内容整段替换配置文件里的 `[policy]`，保存。
+2. 在「分流 → 引用」里添加下面的链接，标签填 `我的规则`，策略偏好保持默认（不要强制），拖到引用列表最上面。
 
 ```
 https://raw.githubusercontent.com/jingyu0617/quanx-rules/main/rules.list
 ```
 
-## 里面有什么
+## 策略组
 
-| 分组 | 策略 |
-|---|---|
-| 局域网（路由器、内网设备） | 直连 |
-| 国外 AI 服务（ChatGPT、Claude、Gemini、Copilot、Perplexity、Grok 等），以及它们共用的登录 / 验证服务 | 代理 |
-| 微软全家（账号、Outlook、Office 365、OneDrive、Teams、Bing、Azure、Xbox），以及 GitHub、LinkedIn | 代理 |
-| 跨境电商后台（vseeboxeast.com、Shopify、PayPal、Stripe、Google 广告后台） | 代理 |
-| Facebook / Messenger / Instagram，含 Meta 的 IP 段 | 代理 |
-| 被误判的国内站点 | 直连（暂无） |
-| 广告 / 追踪 | 拦截（暂无） |
+原则：**登录账号的走 🏠ISP（固定 IP），看视频、下载这类费流量的走 Proxies。**
+
+| 策略组 | 默认 | 管什么 |
+|---|---|---|
+| Ecommerce | 🏠ISP | 自己的店、Shopify 后台、Klaviyo、Spoks、Judge.me、Namecheap |
+| Finance | 🏠ISP | PayPal、Stripe、Wise、Airwallex、Capital One |
+| Facebook | 🏠ISP | Facebook / Instagram / Messenger、广告后台，含 Meta IP 段 |
+| Google | 🏠ISP | Google 账号、Google Ads、Merchant Center、Gmail |
+| Microsoft | 🏠ISP | 微软账号、Microsoft Ads、Bing、Office、OneDrive、GitHub、LinkedIn |
+| Outlook | 🏠ISP | Outlook / Hotmail / Office 365 邮箱收发 |
+| iCloudMail | Proxies | Apple 邮箱（iCloud 邮件收发服务器） |
+| AI | 🏠ISP | ChatGPT、Claude、Gemini、Copilot、Perplexity、Grok 等 |
+| TikTok | 🏠ISP | （由其他远程规则分配） |
+| YouTube / Telegram | Proxies | （由其他远程规则分配） |
+| Apple | 🎯Direct | （由其他远程规则分配） |
+| 局域网 | 直连 | 路由器、内网设备 |
+
+收款和银行类（Finance）一旦选定一个出口就不要来回换。如果某个账户一直是用国内网络登录的，就把 Finance 切到 🎯Direct 并保持不变。
 
 ## 设计原则（参考别人的仓库后定下的）
 
 1. 只放自己用得到的。广告拦截、国内网站、流媒体这类大分类，直接引用 blackmatrix7 这类有人天天维护的公共列表，不抄进来。
 2. 公共列表不照搬。有些列表夹带范围很大的规则（例如把整个云服务器机房的 IP 都划给某个 AI 服务），或者带了 Quantumult X 自己内部要用的地址段，这些都不收。
-3. 每条规则自带策略，一个链接就能用，不需要建策略组。
+3. 更具体的域名写在前面，保证例如 Outlook 邮箱不会被更宽的微软规则抢走。
 
-参考：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[curtinp118/QuantumultX](https://github.com/curtinp118/QuantumultX)、[limbopro/Profiles4limbo](https://github.com/limbopro/Profiles4limbo)
+参考：[blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)、[curtinp118/QuantumultX](https://github.com/curtinp118/QuantumultX)、[limbopro/Profiles4limbo](https://github.com/limbopro/Profiles4limbo)；图标来自 [Koolson/Qure](https://github.com/Koolson/Qure)。
 
 ## 怎么维护
 

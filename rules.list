@@ -1,9 +1,11 @@
 # NAME: quanx-rules（王景御自用）
 # 用法：在 Quantumult X「分流 → 引用」里添加本文件的链接，策略偏好保持默认，不要强制。
-# 每条规则自带策略：proxy = 走代理，direct = 直连，reject = 拦截。
+# 每条规则指向配置里的策略组（见本仓库 policy.conf），必须先把 policy.conf 贴进配置，再更新本列表。
+# 用到的策略组：AI、Ecommerce、Finance、Facebook、Google、Outlook、iCloudMail、Microsoft；内置 direct。
 # 维护方式：打不开 / 很慢的网站或 App 告诉 Claude，由 Claude 修改本文件。
-# 参考：blackmatrix7/ios_rule_script（OpenAI、Claude、Gemini、Copilot、Shopify、PayPal、Facebook、Lan）
+# 参考：blackmatrix7/ios_rule_script（OpenAI、Claude、Gemini、Copilot、Shopify、PayPal、Microsoft、Facebook、Lan）
 #       curtinp118/QuantumultX（AI.list，2026-10）、limbopro/Profiles4limbo
+# 顺序说明：更具体的域名写在前面（例如 gemini.google.com 在 google.com 之前，outlook.office365.com 在 office365.com 之前）。
 
 # ========== 局域网：直连 ==========
 # 家里的路由器、迷你主机等内网设备不经过代理
@@ -16,168 +18,196 @@ ip-cidr, 172.16.0.0/12, direct
 ip-cidr, 192.168.0.0/16, direct
 ip-cidr, 224.0.0.0/4, direct
 
-# ========== 国外 AI 服务：一律走代理 ==========
+# ========== AI ==========
 # AI 网站共用的登录 / 人机验证 / 统计服务——漏了会出现「能打开但登录卡住」
-host-suffix, auth0.com, proxy
-host-suffix, arkoselabs.com, proxy
-host-suffix, statsigapi.net, proxy
-host, api.statsig.com, proxy
-host-suffix, featuregates.org, proxy
-host, challenges.cloudflare.com, proxy
-host-suffix, intercom.io, proxy
-host-suffix, intercomcdn.com, proxy
+host-suffix, auth0.com, AI
+host-suffix, arkoselabs.com, AI
+host-suffix, statsigapi.net, AI
+host, api.statsig.com, AI
+host-suffix, featuregates.org, AI
+host, challenges.cloudflare.com, AI
+host-suffix, intercom.io, AI
+host-suffix, intercomcdn.com, AI
 # OpenAI / ChatGPT（含语音通话 livekit）
-host-suffix, openai.com, proxy
-host-suffix, chatgpt.com, proxy
-host-suffix, oaistatic.com, proxy
-host-suffix, oaiusercontent.com, proxy
-host-suffix, ai.com, proxy
-host-suffix, livekit.cloud, proxy
+host-suffix, openai.com, AI
+host-suffix, chatgpt.com, AI
+host-suffix, oaistatic.com, AI
+host-suffix, oaiusercontent.com, AI
+host-suffix, ai.com, AI
+host-suffix, livekit.cloud, AI
 # Claude
-host-suffix, anthropic.com, proxy
-host-suffix, claude.ai, proxy
-host-suffix, claude.com, proxy
-host-suffix, claudeusercontent.com, proxy
+host-suffix, anthropic.com, AI
+host-suffix, claude.ai, AI
+host-suffix, claude.com, AI
+host-suffix, claudeusercontent.com, AI
 # Google Gemini / AI Studio / NotebookLM
-host-suffix, gemini.google.com, proxy
-host-suffix, aistudio.google.com, proxy
-host-suffix, notebooklm.google.com, proxy
-host-suffix, notebooklm.google, proxy
-host-suffix, generativelanguage.googleapis.com, proxy
-host-suffix, proactivebackend-pa.googleapis.com, proxy
-host-suffix, deepmind.google, proxy
-# Microsoft Copilot 已包含在下方「微软」段
+host-suffix, gemini.google.com, AI
+host-suffix, aistudio.google.com, AI
+host-suffix, notebooklm.google.com, AI
+host-suffix, notebooklm.google, AI
+host-suffix, generativelanguage.googleapis.com, AI
+host-suffix, proactivebackend-pa.googleapis.com, AI
+host-suffix, deepmind.google, AI
+# Microsoft Copilot
+host, copilot.microsoft.com, AI
+host-suffix, copilotstudio.microsoft.com, AI
+host, sydney.bing.com, AI
+host-suffix, edgeservices.bing.com, AI
 # 其他 AI
-host-suffix, perplexity.ai, proxy
-host-suffix, perplexity.com, proxy
-host-suffix, pplx.ai, proxy
-host-suffix, x.ai, proxy
-host-suffix, grok.com, proxy
-host-suffix, poe.com, proxy
-host-suffix, poecdn.net, proxy
-host-suffix, meta.ai, proxy
-host-suffix, mistral.ai, proxy
-host-suffix, openrouter.ai, proxy
-host-suffix, huggingface.co, proxy
-host-suffix, midjourney.com, proxy
-host-suffix, suno.com, proxy
-host-suffix, elevenlabs.io, proxy
+host-suffix, perplexity.ai, AI
+host-suffix, perplexity.com, AI
+host-suffix, pplx.ai, AI
+host-suffix, x.ai, AI
+host-suffix, grok.com, AI
+host-suffix, poe.com, AI
+host-suffix, poecdn.net, AI
+host-suffix, meta.ai, AI
+host-suffix, mistral.ai, AI
+host-suffix, openrouter.ai, AI
+host-suffix, huggingface.co, AI
+host-suffix, midjourney.com, AI
+host-suffix, suno.com, AI
+host-suffix, elevenlabs.io, AI
 # 编程 AI
-host-suffix, githubcopilot.com, proxy
-host-suffix, cursor.com, proxy
-host-suffix, cursor.sh, proxy
+host-suffix, githubcopilot.com, AI
+host-suffix, cursor.com, AI
+host-suffix, cursor.sh, AI
 
-# ========== 跨境电商后台：固定走代理 ==========
+# ========== 电商后台 → Ecommerce ==========
 # 自己的店
-host-suffix, vseeboxeast.com, proxy
-# Shopify
-host-suffix, shopify.com, proxy
-host-suffix, myshopify.com, proxy
-host-suffix, shopifycdn.com, proxy
-host-suffix, shopifycloud.com, proxy
-host-suffix, shopifysvc.com, proxy
-host-suffix, shopifystatus.com, proxy
-host-suffix, shopify.dev, proxy
-host-suffix, shop.app, proxy
-# PayPal（含 Braintree）
-host-suffix, paypal.com, proxy
-host-suffix, paypalobjects.com, proxy
-host-suffix, paypal.me, proxy
-host-suffix, braintreegateway.com, proxy
-host-suffix, braintreepayments.com, proxy
-# Stripe
-host-suffix, stripe.com, proxy
-host-suffix, stripe.network, proxy
-host-suffix, stripecdn.com, proxy
-# 广告后台：Google Ads（Microsoft Ads 见下方「微软」段，Facebook 广告后台见 Facebook 段）
-host-suffix, google.com, proxy
-host-suffix, googleadservices.com, proxy
+host-suffix, vseeboxeast.com, Ecommerce
+# Shopify（含 Shopify Payments / Balance / Capital 后台）
+host-suffix, shopify.com, Ecommerce
+host-suffix, myshopify.com, Ecommerce
+host-suffix, shopifycdn.com, Ecommerce
+host-suffix, shopifycloud.com, Ecommerce
+host-suffix, shopifysvc.com, Ecommerce
+host-suffix, shopifystatus.com, Ecommerce
+host-suffix, shopify.dev, Ecommerce
+host-suffix, shop.app, Ecommerce
+# 店铺用的工具：Klaviyo 邮件营销、Spoks、Judge.me 评价
+host-suffix, klaviyo.com, Ecommerce
+host-suffix, spoks.com, Ecommerce
+host-suffix, judge.me, Ecommerce
+# 域名
+host-suffix, namecheap.com, Ecommerce
 
-# ========== 微软：全部走代理 ==========
+# ========== 收款 / 银行 → Finance ==========
+# PayPal（含 Braintree）
+host-suffix, paypal.com, Finance
+host-suffix, paypalobjects.com, Finance
+host-suffix, paypal.me, Finance
+host-suffix, braintreegateway.com, Finance
+host-suffix, braintreepayments.com, Finance
+# Stripe
+host-suffix, stripe.com, Finance
+host-suffix, stripe.network, Finance
+host-suffix, stripecdn.com, Finance
+# Wise / Airwallex / Capital One
+host-suffix, wise.com, Finance
+host-suffix, transferwise.com, Finance
+host-suffix, airwallex.com, Finance
+host-suffix, capitalone.com, Finance
+
+# ========== Outlook 邮箱 → Outlook ==========
+host-suffix, outlook.com, Outlook
+host-suffix, hotmail.com, Outlook
+host-suffix, outlook.live.com, Outlook
+host-suffix, outlook.office.com, Outlook
+host-suffix, outlook.office365.com, Outlook
+host-suffix, smtp.office365.com, Outlook
+
+# ========== Apple 邮箱（iCloud 邮件）→ iCloudMail ==========
+# imap.mail.me.com、smtp.mail.me.com 等收发服务器
+host-suffix, mail.me.com, iCloudMail
+
+# ========== Google（含 Google Ads、Merchant Center、Gmail）→ Google ==========
+host-suffix, google.com, Google
+host-suffix, googleadservices.com, Google
+
+# ========== 微软 → Microsoft ==========
 # 只收微软的国际域名；.cn 结尾的世纪互联版和 Akamai 等公共 CDN 不收
 # 账号登录
-host-suffix, microsoft.com, proxy
-host-suffix, microsoftonline.com, proxy
-host-suffix, microsoftonline-p.com, proxy
-host-suffix, msauth.net, proxy
-host-suffix, msftauth.net, proxy
-host-suffix, msauthimages.net, proxy
-host-suffix, msftauthimages.net, proxy
-host-suffix, live.com, proxy
-host-suffix, live.net, proxy
-host-suffix, hotmail.com, proxy
-# Outlook / Office 365 / OneDrive / Teams / Skype
-host-suffix, outlook.com, proxy
-host-suffix, office.com, proxy
-host-suffix, office.net, proxy
-host-suffix, office365.com, proxy
-host-suffix, microsoft365.com, proxy
-host-suffix, cloud.microsoft, proxy
-host-suffix, sharepoint.com, proxy
-host-suffix, onedrive.com, proxy
-host-suffix, 1drv.com, proxy
-host-suffix, 1drv.ms, proxy
-host-suffix, onenote.com, proxy
-host-suffix, skype.com, proxy
-# Bing / MSN / Copilot / Edge
-host-suffix, bing.com, proxy
-host-suffix, bing.net, proxy
-host-suffix, bingapis.com, proxy
-host-suffix, msn.com, proxy
-host-suffix, msedge.net, proxy
+host-suffix, microsoft.com, Microsoft
+host-suffix, microsoftonline.com, Microsoft
+host-suffix, microsoftonline-p.com, Microsoft
+host-suffix, msauth.net, Microsoft
+host-suffix, msftauth.net, Microsoft
+host-suffix, msauthimages.net, Microsoft
+host-suffix, msftauthimages.net, Microsoft
+host-suffix, live.com, Microsoft
+host-suffix, live.net, Microsoft
+# Office 365 / OneDrive / Teams / Skype（Outlook 邮箱见上方 Outlook 段）
+host-suffix, office.com, Microsoft
+host-suffix, office.net, Microsoft
+host-suffix, office365.com, Microsoft
+host-suffix, microsoft365.com, Microsoft
+host-suffix, cloud.microsoft, Microsoft
+host-suffix, sharepoint.com, Microsoft
+host-suffix, onedrive.com, Microsoft
+host-suffix, 1drv.com, Microsoft
+host-suffix, 1drv.ms, Microsoft
+host-suffix, onenote.com, Microsoft
+host-suffix, skype.com, Microsoft
+# Bing / MSN / Edge（Microsoft Ads 后台在 microsoft.com 下）
+host-suffix, bing.com, Microsoft
+host-suffix, bing.net, Microsoft
+host-suffix, bingapis.com, Microsoft
+host-suffix, msn.com, Microsoft
+host-suffix, msedge.net, Microsoft
 # Azure / 微软 CDN / 短链接
-host-suffix, azure.com, proxy
-host-suffix, azure.net, proxy
-host-suffix, azureedge.net, proxy
-host-suffix, azurefd.net, proxy
-host-suffix, windows.net, proxy
-host-suffix, msecnd.net, proxy
-host-suffix, aka.ms, proxy
+host-suffix, azure.com, Microsoft
+host-suffix, azure.net, Microsoft
+host-suffix, azureedge.net, Microsoft
+host-suffix, azurefd.net, Microsoft
+host-suffix, windows.net, Microsoft
+host-suffix, msecnd.net, Microsoft
+host-suffix, aka.ms, Microsoft
 # Windows / Xbox / 开发工具
-host-suffix, windows.com, proxy
-host-suffix, windowsupdate.com, proxy
-host-suffix, xbox.com, proxy
-host-suffix, xboxlive.com, proxy
-host-suffix, visualstudio.com, proxy
+host-suffix, windows.com, Microsoft
+host-suffix, windowsupdate.com, Microsoft
+host-suffix, xbox.com, Microsoft
+host-suffix, xboxlive.com, Microsoft
+host-suffix, visualstudio.com, Microsoft
 # 微软旗下：GitHub（本规则列表也从这里更新）、LinkedIn
-host-suffix, github.com, proxy
-host-suffix, githubusercontent.com, proxy
-host-suffix, githubassets.com, proxy
-host-suffix, github.io, proxy
-host-suffix, linkedin.com, proxy
-host-suffix, licdn.com, proxy
+host-suffix, github.com, Microsoft
+host-suffix, githubusercontent.com, Microsoft
+host-suffix, githubassets.com, Microsoft
+host-suffix, github.io, Microsoft
+host-suffix, linkedin.com, Microsoft
+host-suffix, licdn.com, Microsoft
 
-# ========== Facebook / Messenger / Instagram（含 App 直连 IP） ==========
-host-suffix, facebook.com, proxy
-host-suffix, facebook.net, proxy
-host-suffix, fbcdn.net, proxy
-host-suffix, fbsbx.com, proxy
-host-suffix, fb.com, proxy
-host-suffix, fb.me, proxy
-host-suffix, messenger.com, proxy
-host-suffix, instagram.com, proxy
-host-suffix, cdninstagram.com, proxy
-host-keyword, facebook, proxy
-host-keyword, fbcdn, proxy
+# ========== Facebook / Messenger / Instagram（含 App 直连 IP）→ Facebook ==========
+host-suffix, facebook.com, Facebook
+host-suffix, facebook.net, Facebook
+host-suffix, fbcdn.net, Facebook
+host-suffix, fbsbx.com, Facebook
+host-suffix, fb.com, Facebook
+host-suffix, fb.me, Facebook
+host-suffix, messenger.com, Facebook
+host-suffix, instagram.com, Facebook
+host-suffix, cdninstagram.com, Facebook
+host-keyword, facebook, Facebook
+host-keyword, fbcdn, Facebook
 # Meta 自有 IP 段（AS32934）
-ip-cidr, 31.13.24.0/21, proxy
-ip-cidr, 31.13.64.0/18, proxy
-ip-cidr, 45.64.40.0/22, proxy
-ip-cidr, 57.144.0.0/14, proxy
-ip-cidr, 66.220.144.0/20, proxy
-ip-cidr, 69.63.176.0/20, proxy
-ip-cidr, 69.171.224.0/19, proxy
-ip-cidr, 74.119.76.0/22, proxy
-ip-cidr, 102.132.96.0/20, proxy
-ip-cidr, 103.4.96.0/22, proxy
-ip-cidr, 129.134.0.0/16, proxy
-ip-cidr, 157.240.0.0/16, proxy
-ip-cidr, 163.70.128.0/17, proxy
-ip-cidr, 173.252.64.0/18, proxy
-ip-cidr, 179.60.192.0/22, proxy
-ip-cidr, 185.60.216.0/22, proxy
-ip-cidr, 185.89.216.0/22, proxy
-ip-cidr, 204.15.20.0/22, proxy
+ip-cidr, 31.13.24.0/21, Facebook
+ip-cidr, 31.13.64.0/18, Facebook
+ip-cidr, 45.64.40.0/22, Facebook
+ip-cidr, 57.144.0.0/14, Facebook
+ip-cidr, 66.220.144.0/20, Facebook
+ip-cidr, 69.63.176.0/20, Facebook
+ip-cidr, 69.171.224.0/19, Facebook
+ip-cidr, 74.119.76.0/22, Facebook
+ip-cidr, 102.132.96.0/20, Facebook
+ip-cidr, 103.4.96.0/22, Facebook
+ip-cidr, 129.134.0.0/16, Facebook
+ip-cidr, 157.240.0.0/16, Facebook
+ip-cidr, 163.70.128.0/17, Facebook
+ip-cidr, 173.252.64.0/18, Facebook
+ip-cidr, 179.60.192.0/22, Facebook
+ip-cidr, 185.60.216.0/22, Facebook
+ip-cidr, 185.89.216.0/22, Facebook
+ip-cidr, 204.15.20.0/22, Facebook
 
 # ========== 直连（国内站点被误判走代理时加在这里） ==========
 # 暂无
