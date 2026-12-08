@@ -211,6 +211,34 @@ ip-cidr, 185.60.216.0/22, Facebook
 ip-cidr, 185.89.216.0/22, Facebook
 ip-cidr, 204.15.20.0/22, Facebook
 
+# ========== Telegram → Telegram ==========
+# 纸飞机大部分连接直接连 IP、不经过域名，必须有 IP 段规则才会走 Telegram 策略
+# IP 段来自 Telegram 官方 core.telegram.org/resources/cidr.txt（2026-12-08 获取）
+host-suffix, telegram.org, Telegram
+host-suffix, t.me, Telegram
+host-suffix, telegram.me, Telegram
+host-suffix, telegram.dog, Telegram
+host-suffix, telesco.pe, Telegram
+host-suffix, tdesktop.com, Telegram
+host-suffix, telegra.ph, Telegram
+host-suffix, graph.org, Telegram
+host-suffix, cdn-telegram.org, Telegram
+host-suffix, telegram-cdn.org, Telegram
+ip-cidr, 91.105.192.0/23, Telegram
+ip-cidr, 91.108.4.0/22, Telegram
+ip-cidr, 91.108.8.0/22, Telegram
+ip-cidr, 91.108.12.0/22, Telegram
+ip-cidr, 91.108.16.0/22, Telegram
+ip-cidr, 91.108.20.0/22, Telegram
+ip-cidr, 91.108.56.0/22, Telegram
+ip-cidr, 149.154.160.0/20, Telegram
+ip-cidr, 185.76.151.0/24, Telegram
+ip6-cidr, 2001:b28:f23c::/48, Telegram
+ip6-cidr, 2001:b28:f23d::/48, Telegram
+ip6-cidr, 2001:b28:f23f::/48, Telegram
+ip6-cidr, 2001:67c:4e8::/48, Telegram
+ip6-cidr, 2a0a:f280::/32, Telegram
+
 # ========== 直连（国内站点被误判走代理时加在这里） ==========
 # 暂无
 
