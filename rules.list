@@ -33,7 +33,8 @@ host-suffix, openai.com, AI
 host-suffix, chatgpt.com, AI
 host-suffix, oaistatic.com, AI
 host-suffix, oaiusercontent.com, AI
-host-suffix, ai.com, AI
+host, ai.com, AI
+host, www.ai.com, AI
 host-suffix, livekit.cloud, AI
 # Claude
 host-suffix, anthropic.com, AI
@@ -175,7 +176,8 @@ host-suffix, githubusercontent.com, Microsoft
 host-suffix, githubassets.com, Microsoft
 host-suffix, github.io, Microsoft
 host-suffix, linkedin.com, Microsoft
-host-suffix, licdn.com, Microsoft
+host-suffix, static.licdn.com, Microsoft
+host-suffix, media.licdn.com, Microsoft
 
 # ========== Facebook / Messenger / Instagram（含 App 直连 IP）→ Facebook ==========
 host-suffix, facebook.com, Facebook
