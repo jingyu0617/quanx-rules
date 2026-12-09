@@ -125,6 +125,18 @@ host-suffix, mail.me.com, iCloudMail
 # ========== Google（含 Google Ads、Merchant Center、Gmail）→ Google ==========
 host-suffix, google.com, Google
 host-suffix, googleadservices.com, Google
+# Google 翻译、地图、字体、登录等用到的公共域名（translate.googleapis.com 就在这里面）
+host-suffix, googleapis.com, Google
+host-suffix, gstatic.com, Google
+host-suffix, googleusercontent.com, Google
+host-suffix, ggpht.com, Google
+host-suffix, translate.goog, Google
+host-suffix, google.com.hk, Google
+host-suffix, gmail.com, Google
+host-suffix, withgoogle.com, Google
+host-suffix, gvt1.com, Google
+host-suffix, goo.gl, Google
+host, g.co, Google
 
 # ========== 微软 → Microsoft ==========
 # 只收微软的国际域名；.cn 结尾的世纪互联版和 Akamai 等公共 CDN 不收

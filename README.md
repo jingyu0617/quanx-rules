@@ -8,6 +8,8 @@ Quantumult X 自用分流规则和策略组，由 Claude 维护。
 |---|---|
 | `policy.conf` | 策略组（带图标），整段替换配置文件里的 `[policy]` |
 | `rules.list` | 分流规则，作为远程分流引用 |
+| `china.list` | 国内应用白名单（3700 多条，全部直连），作为第二个远程分流引用，排在 `rules.list` 下面 |
+| `scripts/build_china.py` | 重新生成 `china.list` 的脚本 |
 | `icons/` | 自己画的图标（电商、收款） |
 
 ## 怎么用
@@ -21,6 +23,16 @@ Quantumult X 自用分流规则和策略组，由 Claude 维护。
 https://raw.githubusercontent.com/jingyu0617/quanx-rules/main/rules.list
 ```
 
+### 国内白名单
+
+再添加一个引用，标签填 `国内白名单`，策略偏好保持默认，放在「我的规则」下面：
+
+```
+https://raw.githubusercontent.com/jingyu0617/quanx-rules/main/china.list
+```
+
+它来自 blackmatrix7 的 China 名单，但去掉了微软、Outlook、Office 等条目——那份名单把它们算作直连，和这里「微软走代理」的设定冲突。不要直接引用原版。
+
 ## 策略组
 
 原则：**登录账号的走 🏠ISP（固定 IP），看视频、下载这类费流量的走 Proxies。**
@@ -30,13 +42,14 @@ https://raw.githubusercontent.com/jingyu0617/quanx-rules/main/rules.list
 | Ecommerce | 🏠ISP | 自己的店、Shopify 后台、Klaviyo、Spoks、Judge.me、Namecheap |
 | Finance | 🏠ISP | PayPal、Stripe、Wise、Airwallex、Capital One |
 | Facebook | 🏠ISP | Facebook / Instagram / Messenger、广告后台，含 Meta IP 段 |
-| Google | 🏠ISP | Google 账号、Google Ads、Merchant Center、Gmail |
+| Google | 🏠ISP | Google 账号、Google Ads、Merchant Center、Gmail、Google 翻译 |
 | Microsoft | 🏠ISP | 微软账号、Microsoft Ads、Bing、Office、OneDrive、GitHub、LinkedIn |
 | Outlook | 🏠ISP | Outlook / Hotmail / Office 365 邮箱收发 |
 | iCloudMail | Proxies | Apple 邮箱（iCloud 邮件收发服务器） |
 | AI | 🏠ISP | ChatGPT、Claude、Gemini、Copilot、Perplexity、Grok 等 |
+| Telegram | Proxies | 纸飞机，含官方 IP 段 |
 | TikTok | 🏠ISP | （由其他远程规则分配） |
-| YouTube / Telegram | Proxies | （由其他远程规则分配） |
+| YouTube | Proxies | （由其他远程规则分配） |
 | Apple | 🎯Direct | （由其他远程规则分配） |
 | 局域网 | 直连 | 路由器、内网设备 |
 
