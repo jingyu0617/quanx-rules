@@ -9,7 +9,9 @@ Quantumult X 自用分流规则和策略组，由 Claude 维护。
 | `policy.conf` | 策略组（带图标），整段替换配置文件里的 `[policy]` |
 | `rules.list` | 分流规则，作为远程分流引用 |
 | `china.list` | 国内应用白名单（3700 多条，全部直连），作为第二个远程分流引用，排在 `rules.list` 下面 |
+| `adblock.list` | 广告拦截（约 3.8 万条，指向 AdBlock 组），作为引用放在 `rules.list` 和 `china.list` 之间 |
 | `scripts/build_china.py` | 重新生成 `china.list` 的脚本 |
+| `scripts/build_adblock.py` | 重新生成 `adblock.list` 的脚本 |
 | `icons/` | 自己画的图标（电商、收款） |
 
 ## 怎么用
@@ -32,6 +34,14 @@ https://raw.githubusercontent.com/jingyu0617/quanx-rules/main/china.list
 ```
 
 它来自 blackmatrix7 的 China 名单，但去掉了微软、Outlook、Office 等条目——那份名单把它们算作直连，和这里「微软走代理」的设定冲突。不要直接引用原版。
+
+### 广告拦截
+
+```
+https://raw.githubusercontent.com/jingyu0617/quanx-rules/main/adblock.list
+```
+
+来自 blackmatrix7 的 AdvertisingLite，去掉了会误伤业务的条目（原版会拦 ads.google.com、bingads.microsoft.com、klaviyo.com、Facebook 像素等）。不要直接引用原版。想临时关掉拦截：把 AdBlock 策略组切到 direct。
 
 ## 策略组
 
